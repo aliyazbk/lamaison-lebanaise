@@ -1,0 +1,232 @@
+
+.site-header {
+  height: 90px;
+  padding: 0 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #e2e5dd;
+  position: relative;
+  z-index: 104;
+}
+
+.site-logo {
+  text-decoration: none;
+  color: #628248;
+  display: flex;
+  flex-direction: column;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.site-logo small {
+  color: #a98a3d;
+  font-size: 10px;
+  margin-top: 5px;
+}
+
+.menu-toggle {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  padding: 12px;
+}
+
+
+
+
+.menu-toggle {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  z-index: 103;
+}
+
+.menu-toggle span {
+  position: absolute;
+  left: 15px;
+  display: block;
+  height: 3px;
+  background-color: #628248;
+  border-radius: 2px;
+  transform-origin: center;
+  transition:
+    width 0.35s ease,
+    transform 0.35s ease,
+    top 0.35s ease;
+}
+
+/* Original hamburger */
+.menu-toggle span:first-child {
+  width: 14px;
+  top: 18px;
+}
+
+.menu-toggle span:last-child {
+  width: 7px;
+  top: 24px;
+}
+
+/* Transform into X */
+.menu-toggle.menu-open span:first-child {
+  width: 20px;
+  top: 21px;
+  transform: rotate(45deg);
+}
+
+.menu-toggle.menu-open span:last-child {
+  width: 20px;
+  top: 21px;
+  transform: rotate(-45deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-toggle span {
+    transition: none;
+  }
+}
+
+
+.menu-toggle span {
+  display: block;
+  height: 4px;
+  width: 40px;
+  background-color: #628248;
+  border-radius: 2px;
+  flex-shrink: 0;
+  padding: 1px;
+}
+
+.menu-toggle span:first-child {
+  width: 30px;
+
+}
+
+.menu-toggle span:last-child {
+  width:23px;
+}
+
+
+
+/* Dark overlay */
+.menu-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 101;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+
+.menu-backdrop.visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Sidebar */
+.sidebar {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: min(380px, 85vw);
+  height: 100dvh;
+  background: #e2e5dd;
+  z-index: 102;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  padding: 35px;
+  transform: translateX(100%);
+  visibility: hidden;
+  transition: transform 0.4s ease, visibility 0.4s ease;
+}
+
+.sidebar.sidebar-open {
+  transform: translateX(0);
+  visibility: visible;
+}
+
+/* Close button */
+.sidebar-close {
+  align-self: flex-end;
+  background: transparent;
+  border: none;
+  color: #628248;
+  font-size: 34px;
+  cursor: pointer;
+  line-height: 1;
+    display: none;
+
+}
+
+/* Navigation links */
+
+.sidebar-links {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+  width: 100%;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.sidebar-links a {
+  text-decoration: none;
+  color: #628248;
+  font-size: 25px;
+  font-weight: 400;
+  text-align: center;
+  transition: color 0.3s ease;
+}
+
+.sidebar-links a:hover,
+.sidebar-links a.active {
+  color: #a98a3d;
+}
+
+/* Tagline */
+.sidebar-tagline {
+  color: #a98a3d;
+  font-size: 12px;
+  letter-spacing: 3px;
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar,
+  .menu-backdrop,
+  .sidebar-links a {
+    transition: none;
+  }
+}
+.hero-overlay {
+  background: rgba(0, 0, 0, 0.3);
+}
+.hero-overlay h1 {
+  font-size: clamp(32px, 5vw, 64px);
+  font-weight: 400;
+  letter-spacing: 2px;
+  line-height: 1.2;
+  margin: 0 0 15px;
+}
+
+.hero-overlay p {
+  font-size: clamp(12px, 1.5vw, 18px);
+  font-weight: 400;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  margin: 0;
+}
